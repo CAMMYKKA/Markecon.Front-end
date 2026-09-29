@@ -9,10 +9,17 @@ body {
   --dark-red: #800a23;
   --red: #aa0225;
   --bright-orange: #eb5b00;
+  --grey: #efefef;
+  --greyescuro: #919191;
+  --d9d9: #D9D9D9;
 }
 
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
+}
+
+button {
+  cursor: pointer;
 }

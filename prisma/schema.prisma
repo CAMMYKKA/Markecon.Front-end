@@ -1,0 +1,36 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../app/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Cliente {
+  id Int @id @default(autoincrement())
+  nome String
+  email String @unique
+  torre Int
+  apt Int
+  saldo_devedor Float
+
+  createdAt DateTime @default(now())
+}
+
+model Produto {
+  id Int @id @default(autoincrement())
+  nome String
+  categoria String
+  estoque Int
+  imagem String 
+  preco Float
+
+  createdAt DateTime @default(now())
+}
+
+model Compra{
+  id Int @id @default(autoincrement())
+  valor Float
+  produtos Produto[]
+}

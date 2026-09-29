@@ -1,0 +1,215 @@
+main {
+  background-image: url("/images/fundo.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  min-height: 100vh;
+  display: flex;
+  justify-content: space-between;
+  padding: 3em 6em;
+}
+
+#texto-container {
+  display: flex;
+  flex-direction: column;
+  padding: 2em 35% 240px 0;
+  gap: 6em;
+
+  h1 {
+    font-size: 40px;
+    font-weight: 700;
+    color: var(--white);
+  }
+
+  h2 {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--orange);
+  }
+
+  #subtitulo {
+    font-size: 48px;
+    font-weight: 600;
+    color: var(--white);
+
+    #laranja {
+      color: var(--orange);
+    }
+
+    #sublinhado {
+      border-bottom: solid 4px var(--orange);
+      padding-bottom: 24px;
+    }
+  }
+
+  p {
+    font-size: 24px;
+    color: var(--white);
+  }
+}
+
+#painel-container {
+  position: relative;
+  padding: 2em 4em 0 0;
+
+  .paineis {
+    height: 800px;
+    width: 500px;
+    border-radius: 24px;
+    box-shadow: 5px 5px 30px 1px rgba(0, 0, 0, 0.3);
+  }
+
+  #painel-laranja {
+    position: absolute;
+    background-color: var(--bright-orange);
+    border: solid 4px var(--orange);
+    z-index: 0;
+
+    transform: rotate(3.5deg) scale(1.033) translate(-6px, 10px);
+  }
+
+  #painel-vermelho {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 5em 0;
+    position: relative;
+    background-color: var(--red);
+    border: solid 4px var(--bright-orange);
+
+    #header {
+      display: flex;
+      width: 80%;
+      padding: 0 3em;
+      justify-content: center;
+      border-bottom: solid 2px #f5f5f550;
+
+      a {
+        padding: 1em;
+        text-transform: uppercase;
+        font-weight: bold;
+
+        text-decoration: none;
+        color: var(--white);
+      }
+
+      a#active {
+        border-bottom: solid 3px var(--orange);
+      }
+    }
+
+    #conteudo {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2em;
+      padding: 2em;
+      color: var(--white);
+      width: 80%;
+
+      h1 {
+        text-transform: uppercase;
+        font-size: 24px;
+      }
+
+      #formulario {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        gap: 2em;
+        align-items: center;
+        text-transform: uppercase;
+
+        .campo {
+          display: flex;
+          flex-direction: column;
+          width: 100%;
+          gap: 0.5em;
+          position: relative;
+
+          &:before {
+            position: absolute;
+            top: 40px;
+            left: 16px;
+            content: "";
+            width: 24px;
+            height: 24px;
+            background-size: contain;
+            background-position: center;
+            background-repeat: no-repeat;
+          }
+
+          &#senha:before,
+          &#confirmacao-senha:before {
+            background-image: url("/images/cadeado.png");
+          }
+
+          label {
+            font-weight: bold;
+          }
+
+          #campo-senha,
+          #campo-confirmacao-senha {
+            border: none;
+            box-shadow: 0 0 0 30px var(--dark-red) inset;
+            border-radius: 32px;
+            height: 48px;
+            color: #f5f5f5;
+            font-weight: bold;
+            font-size: 16px;
+            padding: 0 0 0 3em;
+
+            &::placeholder {
+              color: #f5f5f5;
+              opacity: 0.6;
+            }
+          }
+        }
+
+        a {
+          text-decoration: none;
+          text-transform: none;
+          color: var(--white);
+          opacity: 0.6;
+          font-weight: bold;
+        }
+
+        > a {
+          margin: -16px 0 0 auto;
+        }
+      }
+
+      #laranja {
+        color: var(--orange);
+      }
+
+      #confirmar-container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 1em;
+        text-transform: none;
+        width: 100%;
+      }
+
+      #confirmar {
+        border: none;
+        color: var(--white);
+        background: var(--orange);
+        text-transform: uppercase;
+        width: 100%;
+        padding: 1em 2em;
+        border-radius: 24px;
+        font-weight: bold;
+      }
+    }
+  }
+
+  > img {
+    position: absolute;
+    z-index: 2;
+    top: -50px;
+    right: calc(50% - 60px);
+  }
+}
